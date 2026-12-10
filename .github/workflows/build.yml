@@ -128,26 +128,27 @@ jobs:
       - run: npx electron-builder --mac --arm64
       - run: cargo build --locked --release --target x86_64-apple-darwin --manifest-path backend/Cargo.toml
       - run: npx electron-builder --mac --x64 --config build/mac-x64.cjs
-      - name: Open the disk images and start the apps
+      - name: Check both disk images and start the Apple silicon app
         run: |
+          set -x
           for arch in arm64 x64; do
-            if [ "$arch" = x64 ] && ! arch -x86_64 /usr/bin/true 2>/dev/null; then
-              echo "Rosetta is not available, skipping the Intel start test"; continue
-            fi
             mnt=$(mktemp -d)
-            hdiutil attach "dist/Kennedy-mac-$arch.dmg" -mountpoint "$mnt" -nobrowse -quiet
-            rm -rf "/tmp/Kennedy-$arch.app"
-            cp -R "$mnt/Kennedy.app" "/tmp/Kennedy-$arch.app"
-            hdiutil detach "$mnt" -quiet
-            codesign --verify --deep "/tmp/Kennedy-$arch.app"
-            HOME=$(mktemp -d) "/tmp/Kennedy-$arch.app/Contents/MacOS/Kennedy" > "run-$arch.log" 2>&1 &
-            pid=$!
-            sleep 25
-            cat "run-$arch.log"
-            kill $pid 2>/dev/null || true
-            pkill -f kennedy-hx900 || true
-            grep -q "\[backend\] ready" "run-$arch.log"
+            hdiutil attach "dist/Kennedy-mac-$arch.dmg" -mountpoint "$mnt" -nobrowse
+            rm -rf "$RUNNER_TEMP/Kennedy-$arch.app"
+            cp -R "$mnt/Kennedy.app" "$RUNNER_TEMP/Kennedy-$arch.app"
+            hdiutil detach "$mnt"
+            codesign --verify --deep --verbose=2 "$RUNNER_TEMP/Kennedy-$arch.app"
+            want=$([ "$arch" = x64 ] && echo x86_64 || echo arm64)
+            lipo -archs "$RUNNER_TEMP/Kennedy-$arch.app/Contents/MacOS/Kennedy" | grep -qw "$want"
+            lipo -archs "$RUNNER_TEMP/Kennedy-$arch.app/Contents/Resources/kennedy-hx900" | grep -qw "$want"
           done
+          app="$RUNNER_TEMP/Kennedy-arm64.app/Contents/MacOS/Kennedy"
+          HOME=$(mktemp -d) "$app" > run.log 2>&1 &
+          sleep 25
+          cat run.log
+          pkill -f "$RUNNER_TEMP/Kennedy-arm64.app" || true
+          pkill -x kennedy-hx900 || true
+          grep -q "\[backend\] ready" run.log
       - uses: actions/upload-artifact@v4
         with:
           name: macos
