@@ -13,6 +13,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +40,7 @@ jobs:
           - runner: ubuntu-24.04-arm
             arch: arm64
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,21 +52,25 @@ jobs:
       - run: npm run backend
       - run: npx electron-builder --linux --${{ matrix.arch }}
       - name: Start the AppImage
+        timeout-minutes: 10
         run: |
           app=$(ls dist/*.AppImage)
           chmod +x "$app"
           export HOME=$(mktemp -d)
-          xvfb-run -a timeout 30 "$app" --appimage-extract-and-run --no-sandbox > run.log 2>&1 || true
+          xvfb-run -a timeout -k 5 30 "$app" --appimage-extract-and-run --no-sandbox > run.log 2>&1 < /dev/null || true
+          pkill -f squashfs-root || true
           cat run.log
           grep -q "\[backend\] ready" run.log
       - name: Install the .deb and start it
+        timeout-minutes: 10
         run: |
-          sudo apt-get install -y ./dist/*.deb
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ./dist/*.deb
           export HOME=$(mktemp -d)
-          xvfb-run -a timeout 30 kennedy-hx900 --no-sandbox > deb.log 2>&1 || true
+          xvfb-run -a timeout -k 5 30 kennedy-hx900 --no-sandbox > deb.log 2>&1 < /dev/null || true
+          pkill -f /opt/Kennedy || true
           cat deb.log
           grep -q "\[backend\] ready" deb.log
-          sudo apt-get remove -y kennedy-hx900
+          sudo DEBIAN_FRONTEND=noninteractive apt-get remove -y kennedy-hx900
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.arch }}
@@ -77,6 +83,7 @@ jobs:
   windows:
     needs: test
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -112,6 +119,7 @@ jobs:
   macos:
     needs: test
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
