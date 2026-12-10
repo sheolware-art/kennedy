@@ -1,0 +1,35 @@
+[package]
+name        = "kennedy-hx900"
+version     = "1.0.0"
+description = "Kennedy HX-900 backend"
+authors     = ["Sheolware"]
+homepage    = "https://www.sheolware.com"
+license     = "GPL-3.0-or-later"
+edition     = "2021"
+rust-version = "1.89"
+
+[dependencies]
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+symphonia  = { version = "0.5", features = ["all-codecs", "all-formats"] }
+
+lofty      = "0.21"
+walkdir    = "2"
+base64     = "0.22"
+encoding_rs = "0.8"
+
+tiny_http = {path="vendor/tiny_http"}
+reqwest    = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto           = true
+opt-level     = 3
+strip         = true

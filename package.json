@@ -1,0 +1,133 @@
+{
+  "name": "kennedy-hx900",
+  "version": "1.0.0",
+  "description": "Kennedy - music, radio and TV player",
+  "homepage": "https://www.sheolware.com",
+  "author": "Sheolware (https://www.sheolware.com)",
+  "main": "electron/main.js",
+  "desktopName": "kennedy-hx900.desktop",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "electron:fetch": "node node_modules/electron/install.js",
+    "backend": "cargo build --locked --release --manifest-path backend/Cargo.toml",
+    "dev": "node electron/run.js",
+    "start": "node electron/run.js",
+    "dist": "npm run backend && electron-builder --linux --dir",
+    "backend:win": "cargo build --locked --release --target x86_64-pc-windows-gnu --manifest-path backend/Cargo.toml",
+    "dist:win": "npm run backend:win && LANG=C.UTF-8 LC_ALL=C.UTF-8 electron-builder --win --x64 --config build/win.cjs",
+    "test": "node --experimental-vm-modules --test tests/*.test.cjs",
+    "test:backend": "cargo test --locked --manifest-path backend/Cargo.toml",
+    "dist:linux": "npm run backend && electron-builder --linux",
+    "dist:mac": "npm run backend && electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "44.3.0",
+    "electron-builder": "26.15.3",
+    "jsdom": "30.0.1"
+  },
+  "allowScripts": {
+    "electron@44.3.0": true,
+    "electron-builder@26.15.3": true
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "electron-builder",
+      "esbuild"
+    ]
+  },
+  "build": {
+    "appId": "com.sheolware.kennedy-hx900",
+    "productName": "Kennedy",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/target/release",
+        "to": ".",
+        "filter": [
+          "kennedy-hx900",
+          "kennedy-hx900.exe"
+        ]
+      },
+      {
+        "from": "src",
+        "to": "web"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "tar.gz"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon-original.png",
+      "maintainer": "Sheolware",
+      "synopsis": "Music, radio and TV player",
+      "executableName": "kennedy-hx900",
+      "artifactName": "Kennedy-linux-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kennedy",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "multiLanguageInstaller": true,
+      "installerLanguages": [
+        "tr_TR",
+        "en_US"
+      ],
+      "artifactName": "Kennedy-Setup-x64.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.music",
+      "icon": "build/icon-original.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "Kennedy-mac-${arch}.${ext}"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "deb": {
+      "artifactName": "kennedy-hx900_${version}_${arch}.${ext}"
+    },
+    "rpm": {
+      "artifactName": "kennedy-hx900-${version}.${arch}.${ext}"
+    },
+    "dmg": {
+      "artifactName": "Kennedy-mac-${arch}.${ext}"
+    },
+    "publish": null
+  },
+  "kennedy": {
+    "language": "en",
+    "languages": [
+      "en"
+    ]
+  },
+  "engines": {
+    "node": ">=22.17.0"
+  }
+}

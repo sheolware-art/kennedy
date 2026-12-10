@@ -1,0 +1,14 @@
+node_modules/
+dist/
+backend/target/
+
+# Local notes
+nasıl_kurulur.txt
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+*.log
+__pycache__/
+*.pyc

@@ -1,0 +1,133 @@
+@media(max-width:600px){
+  .volbay,.vidbay{padding:10px 8px 9px}
+}
+
+@media(max-width:470px){
+  body{padding:14px 8px}
+  .techplate{padding:6px 8px;gap:4px 7px;flex-wrap:wrap}
+  .techplate .tl{padding:0 7px}
+  .techplate>*+*{padding-left:7px}
+  .techplate .tl{font-size:7px;gap:5px}
+  .techplate .tl b{font-size:7.5px}
+  .midrow{gap:8px}
+  .sidecol{gap:8px}
+  .volbay,.vidbay{padding:9px 6px 8px;gap:7px}
+  .face{padding:4px 4px 8px}
+  .header{flex-wrap:wrap;justify-content:center}
+  .brand h1{font-size:20px}
+
+  .videobay.on{max-height:40vh}
+  .transport{gap:2px;padding:0}
+
+  .transport .tgroup{flex:1 1 0}
+  .transport .tgroup .btn{flex:1 1 0;max-width:56px}
+  .transport .sock{display:block;width:100%}
+  .transport .cap{width:100%;min-width:0}
+
+  .transport{gap:4px}
+  .transport .tgroup{padding:2px;border-radius:8px}
+  .transport .tface{padding:2px;border-radius:6px}
+  .transport .tgroup .btn:first-child .cap{border-radius:4px 0 0 4px}
+  .transport .tgroup .btn:last-child .cap{border-radius:0 4px 4px 0}
+  .transport .btn .silk{font-size:7px;letter-spacing:.02em;white-space:nowrap}
+
+  .analyzer{--anedge:8px}
+  .anmain{flex-wrap:wrap}
+  .anrow{gap:2px}
+
+  .seekbar{gap:8px;padding:9px 10px}
+  .tplate{font-size:11px;min-width:44px}
+  .seekbar{gap:9px;padding:7px 9px}
+  .wave{height:34px}
+
+  .eqbay{display:none}
+  .eqstack{margin-top:0}
+  .lyrbay.on{position:static;min-height:190px;margin-top:24px;padding:10px 12px 9px}
+  .plist{height:335px}
+
+  .plhead{gap:7px;padding:8px 9px}
+  .plbtns{gap:4px}
+  .plbtn{padding:6px 8px;gap:5px}
+  .plbtn.ico{padding:6px 7px}
+  .searchwrap{flex:1 1 50px}
+  .row{grid-template-columns:32px 1fr 54px 30px 18px;gap:6px}
+  .row .vu{height:9px;gap:1.5px}
+  .row .n{gap:5px}
+  .row .led{width:5px;height:5px}
+  .row .a{display:none}
+  .fmname{font-size:8.5px;letter-spacing:.34em;text-indent:.34em}
+}
+
+@media(max-width:330px){
+
+  .analyzer{--anedge:6px}
+  .ch:nth-child(2n){display:none}
+  .techplate{padding:5px 6px}
+  .techplate>*+*{padding-left:6px;border-left:none}
+  .volbay{flex:0 0 62px;padding:8px 4px 7px}
+  .brand h1{font-size:17px}
+  .tplate{font-size:10px;min-width:38px;letter-spacing:.02em}
+  .seekbar{gap:6px;padding:6px 7px}
+  .wave{height:30px}
+  .transport{gap:3px;padding:0}
+  .transport .tgroup{padding:2px;border-radius:6px}
+  .transport .tface{padding:1px;border-radius:4px}
+  .transport .tgroup .btn:first-child .cap{border-radius:3px 0 0 3px}
+  .transport .tgroup .btn:last-child .cap{border-radius:0 3px 3px 0}
+  .plhead{gap:5px;padding:7px 7px}
+  .pltitle{font-size:8px;letter-spacing:.14em}
+  .plbtn{padding:5px 6px;font-size:8px;letter-spacing:.1em;gap:4px}
+  .plbtn.ico{padding:5px 5px}
+  .searchwrap{flex:1 1 40px}
+  .search{font-size:9px;padding:5px 7px 5px 22px}
+  .fmname{font-size:7.5px;letter-spacing:.28em;text-indent:.28em}
+  .sicon{width:11px;height:11px;left:7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media(max-height:860px){
+  .analyzer{--anedge:9px}
+  .vurow{min-height:clamp(76px,13vw,100px)}
+  .chwell{min-height:clamp(76px,13vw,100px)}
+  .fslot{height:clamp(78px,15vw,112px)}
+  .eqbay{padding:9px 13px 8px}
+  .midrow{margin-top:9px}
+  .seekbar{margin-top:9px}
+}
+
+@media(max-height:740px){
+  .analyzer{--anedge:8px}
+  .vurow{min-height:66px}
+  .chwell{min-height:66px}
+  .fslot{height:88px}
+  .wave{height:32px}
+  .videobay.on{max-height:36vh}
+  .eqbay{padding:8px 12px 7px}
+  .eqstack{margin-top:8px}
+  body.shell .plbay{min-height:96px}
+  .lyrbay.on{min-height:120px}
+}
+
+@media(max-height:640px){
+  .analyzer{--anedge:7px}
+  .vurow{min-height:54px}
+  .chwell{min-height:54px}
+  .fslot{height:68px}
+  .wave{height:28px}
+  .videobay.on{max-height:32vh}
+  .midrow{gap:9px;margin-top:8px}
+  .seekbar{margin-top:8px;padding:6px 9px}
+  .eqbay{padding:7px 11px 6px}
+  body.shell .plbay{min-height:80px}
+  .fader>.silk{font-size:7px}
+}
+
+@media(max-height:560px){
+  .vurow{min-height:44px}
+  .chwell{min-height:44px}
+  .fslot{height:54px}
+  .wave{height:24px}
+  .videobay.on{max-height:30vh}
+  .eqbay{display:none}
+  body.shell .plbay{min-height:70px}
+}

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; media-src 'self' data: blob: http: https:; connect-src 'self' http: https:; font-src 'self' data:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kennedy</title>
+
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="ico-heart" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+  </symbol>
+</svg>
+<audio id="audioEl" preload="metadata"></audio>
+<audio id="audioEl2" preload="none"></audio>
+<audio id="radioEl" preload="none"></audio>
+
+<div class="cabinet" data-drag>
+  <div class="face" data-drag>
+
+    <div class="header" data-drag>
+      <div class="tgroup headbar" data-drag><div class="tface" data-drag>
+        <span class="cap brandkey brand"><h1>KENNEDY</h1><b class="sub" data-i18n="hx_900_system_on">HX-900 System ON</b><i class="kled g"></i><b class="sleepread" id="sleepRead"></b></span>
+        <button class="cap pkey meter" data-k="meter" title="Spectrum / VU meter" data-i18n-title="tip_spectrum_vu_meter"><i class="kled g"></i>VU</button>
+        <button class="cap pkey min" id="btnMin" title="Mini player" data-i18n-title="tip_mini_player"><i class="kled b"></i>MINI</button>
+        <button class="cap pkey exit" id="btnExit" title="Close" data-i18n-title="tip_close"><i class="kled r"></i>EXIT</button>
+      </div></div>
+    </div>
+
+    <div class="midrow" data-drag>
+     <div class="mainstack">
+      <div class="well analyzer">
+       <div class="anmain">
+         <div class="artwin"><div class="artlogo" aria-hidden="true"><b>KENNEDY</b><i></i><span>HX-900</span></div></div>
+          <div class="anrow" id="spec"></div>
+          <div class="vurow" id="vurow"><canvas id="vucv"></canvas></div>
+       </div>
+
+        <div class="videobay" id="videoBay">
+          <div class="screen" id="screen">
+            <video id="videoEl" playsinline></video>
+            <div class="nosig" id="noSig">
+              <b data-i18n="no_signal">NO SIGNAL</b>
+              <span data-i18n="video_in_tv">VIDEO IN · TV</span>
+            </div>
+            <div class="scan"></div>
+          </div>
+        </div>
+<div class="techplate">
+  <span class="namewrap" id="nameWrap">
+    <span class="silk" id="albumTxt">SIEMBRA · 1978</span>
+  </span>
+
+  <div class="tl">
+    <span>FMT</span>
+    <b id="fmtTxt">FLAC</b>
+  </div>
+
+  <div class="tl">
+    <span>TIME</span>
+    <b id="tCur">00:00</b>
+  </div>
+
+  <div class="tl">
+    <span>LEFT</span>
+    <b id="tRem">-00:00</b>
+  </div>
+
+  <div class="video-progress"
+       id="videoProgress"
+       role="slider"
+       tabindex="0"
+       aria-label="Video position"></div>
+</div>
+      </div>
+     </div>
+
+     <div class="sidecol">
+       <div class="well volbay">
+         <span class="silk on" data-i18n="volume">VOL</span>
+         <div class="vslot" id="volSlot">
+           <div class="rail"></div><div class="gr" id="vgr"></div>
+           <div class="vfill" id="volFill"></div>
+           <div class="vcap" id="volCap" tabindex="0" role="slider" aria-label="Volume"><span class="line"></span></div>
+         </div>
+         <div class="volread" id="volRead">-18.0 dB</div>
+       </div>
+       <div class="well vidbay" id="vidBay">
+         <span class="silk on" data-i18n="bright">BRIGHT</span>
+         <div class="vslot" id="briSlot">
+           <div class="rail"></div><div class="gr" id="bgr"></div>
+           <div class="vfill" id="briFill"></div>
+           <div class="vcap" id="briCap" tabindex="0" role="slider" aria-label="Brightness"><span class="line"></span></div>
+         </div>
+         <div class="volread" id="briRead">100%</div>
+       </div>
+     </div>
+    </div>
+
+<div class="seekbar">
+  <div class="wave" id="wave">
+    <div class="wrow dim" id="waveDim"></div>
+
+    <div class="wclip" id="waveClip">
+      <div class="wrow lit" id="waveLit"></div>
+    </div>
+
+    <div class="whead" id="waveHead"></div>
+  </div>
+</div>
+    <div class="transport">
+      <div class="tgroup"><div class="tface">
+          <div class="btn"><span class="sock"><button class="cap" data-k="shf" data-icon="shuffle" title="Shuffle" data-i18n-title="tip_shuffle"></button></span><span class="silk" data-i18n="shuffle">SHUFFLE</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="rpt" data-icon="repeat" title="Repeat" data-i18n-title="tip_repeat"></button></span><span class="silk" data-i18n="repeat">REPEAT</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="prev" data-icon="prev" title="Previous track" data-i18n-title="tip_previous_track"></button></span><span class="silk" data-i18n="prev">PREV</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="rew" data-icon="rew" title="Back 10 s (hold to rewind)" data-i18n-title="tip_back_10_s_hold_to_rewind"></button></span><span class="silk" data-i18n="rew">REW</span></div>
+          <div class="btn"><span class="sock"><button class="cap" id="btnPlay" data-icon="pause" title="Play / pause" data-i18n-title="tip_play_pause"></button></span><span class="silk on" id="lblP">PAUSE</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="ff" data-icon="ff" title="Forward 10 s (hold to wind)" data-i18n-title="tip_forward_10_s_hold_to_wind"></button></span><span class="silk">FF</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="next" data-icon="next" title="Next track" data-i18n-title="tip_next_track"></button></span><span class="silk" data-i18n="next">NEXT</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="stop" data-icon="stop" title="Stop" data-i18n-title="tip_stop"></button></span><span class="silk" data-i18n="stop">STOP</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="eq" data-icon="eq" title="Show / hide equalizer" data-i18n-title="tip_show_hide_equalizer"></button></span><span class="silk">EQ</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="music" data-icon="music" title="Music player" data-i18n-title="tip_music_player"></button></span><span class="silk" data-i18n="music">MUSIC</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="tv" data-icon="video" title="Video screen" data-i18n-title="tip_video_screen"></button></span><span class="silk" data-i18n="video">VIDEO</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="tv2" data-icon="tv" title="TV input" data-i18n-title="tip_tv_input"></button></span><span class="silk">TV</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="radio" data-icon="radio" title="Radio" data-i18n-title="tip_radio"></button></span><span class="silk" data-i18n="radio">RADIO</span></div>
+          <div class="btn"><span class="sock"><button class="cap" data-k="cfg" data-icon="settings" title="Accent colour" data-i18n-title="tip_accent_colour"></button></span><span class="silk" data-i18n="color">COLOR</span></div>
+      </div></div>
+    </div>
+
+    <div class="eqstack">
+      <div class="well eqbay">
+        <div class="eqhead"><span class="silk on" data-i18n="graphic_equalizer_10_band">GRAPHIC EQUALIZER · 10 BAND</span>
+          <div class="presets" id="presets">
+            <div class="tgroup"><div class="tface">
+              <button class="cap pb sel" data-preset="FLAT" data-i18n="flat">FLAT</button>
+              <button class="cap pb" data-preset="ROCK" data-i18n="rock">ROCK</button>
+              <button class="cap pb" data-preset="JAZZ" data-i18n="jazz">JAZZ</button>
+              <button class="cap pb" data-preset="VOCAL" data-i18n="vocal">VOCAL</button>
+              <button class="cap pb" data-preset="BASS" data-i18n="bass">BASS</button>
+              <button class="cap pb" data-preset="LIVE" data-i18n="live">LIVE</button>
+            </div></div>
+          </div>
+        </div>
+        <div class="faders" id="faders"></div>
+      </div>
+
+      <div class="well lyrbay" id="lyrBay">
+        <div class="lyrhead">
+          <span class="silk on" data-i18n="lyrics">LYRICS</span>
+          <span class="lyrsrc" id="lyrSrc">NO LYRICS · ADD A MATCHING .LRC FILE NEXT TO THE TRACK</span>
+        </div>
+        <div class="lyrscroll" id="lyrScroll"><div class="lyrlines" id="lyrLines"></div></div>
+      </div>
+    </div>
+
+    <div class="well plbay">
+      <div class="plhead">
+        <div class="tgroup"><div class="tface">
+          <span class="cap pltitle" data-i18n="playlist">PLAYLIST</span>
+        </div></div>
+        <span class="searchwrap">
+          <span class="sicon" data-icon="search" aria-hidden="true"></span>
+          <input class="search" id="search" placeholder="SEARCH TRACKS…" spellcheck="false">
+        </span>
+        <div class="plbtns">
+          <div class="tgroup"><div class="tface">
+            <button class="cap plbtn favbtn ico" id="btnFav" data-icon="heart" title="Show favourites only" data-i18n-title="tip_show_favourites_only" aria-label="Favourite"></button>
+            <button class="cap plbtn lyrbtn ico" id="btnLyr" data-k="lyr" data-icon="lyrics" title="Lyrics" data-i18n-title="tip_lyrics" aria-label="Lyrics"></button>
+            <button class="cap plbtn ico" id="btnAddFiles" data-icon="file-music" title="Add music files" data-i18n-title="tip_add_music_files" aria-label="Add music"></button>
+            <button class="cap plbtn ico" id="btnAddFolder" data-icon="folder-plus" title="Add music folder" data-i18n-title="tip_add_music_folder" aria-label="Add folder"></button>
+          </div></div>
+        </div>
+      </div>
+      <div class="fbar">
+        <div class="fstrip" id="fstrip"></div>
+        <div class="tgroup"><div class="tface">
+          <button class="cap farrow" id="fPrev" data-icon="chevron-left" title="Scroll left" data-i18n-title="tip_scroll_left" aria-label="Scroll left"></button>
+          <button class="cap farrow" id="fNext" data-icon="chevron-right" title="Scroll right" data-i18n-title="tip_scroll_right" aria-label="Scroll right"></button>
+        </div></div>
+      </div>
+
+      <input type="file" id="fileInput" accept="audio/*,video/*" multiple hidden>
+      <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+      <div class="plist" id="plist"></div>
+      <div class="plempty" id="plEmpty">Playlist empty</div>
+
+      <div class="plhead chhead">
+        <div class="tgroup"><div class="tface">
+          <span class="cap pltitle" data-i18n="channels">CHANNELS</span>
+        </div></div>
+        <span class="searchwrap">
+          <span class="sicon" data-icon="search" aria-hidden="true"></span>
+          <input class="search" id="chSearch" placeholder="SEARCH CHANNELS…" spellcheck="false">
+        </span>
+        <div class="plbtns">
+          <div class="tgroup"><div class="tface">
+            <button class="cap plbtn favbtn ico" id="btnChFav" data-icon="heart" title="Show favourites only" data-i18n-title="tip_show_favourites_only"></button>
+            <button class="cap plbtn ico" id="btnAddM3u" data-icon="list-video" title="Add M3U playlist" data-i18n-title="tip_add_m3u_playlist"></button>
+            <button class="cap plbtn ico" id="btnAddCh" data-icon="plus" title="Add single channel" data-i18n-title="tip_add_single_channel"></button>
+          </div></div>
+        </div>
+      </div>
+      <div class="fbar chbar">
+        <div class="fstrip" id="chstrip"></div>
+        <div class="tgroup"><div class="tface">
+          <button class="cap farrow" id="chPrev" data-icon="chevron-left" title="Scroll left" data-i18n-title="tip_scroll_left"></button>
+          <button class="cap farrow" id="chNext" data-icon="chevron-right" title="Scroll right" data-i18n-title="tip_scroll_right"></button>
+        </div></div>
+      </div>
+      <div class="plist" id="chlist"></div>
+      <div class="plempty" id="chEmpty">No channels — add an M3U playlist</div>
+
+      <div class="plhead rdhead">
+        <div class="tgroup"><div class="tface">
+          <span class="cap pltitle" data-i18n="radio">RADIO</span>
+        </div></div>
+        <span class="searchwrap">
+          <span class="sicon" data-icon="search" aria-hidden="true"></span>
+          <input class="search" id="rdSearch" placeholder="SEARCH STATIONS…" spellcheck="false">
+        </span>
+        <div class="plbtns">
+          <div class="tgroup"><div class="tface">
+            <button class="cap plbtn favbtn ico" id="btnRdFav" data-icon="heart" title="Show favourites only" data-i18n-title="tip_show_favourites_only"></button>
+          </div></div>
+        </div>
+      </div>
+      <div class="fbar rdbar">
+        <div class="tgroup"><div class="tface">
+          <button class="cap rdpick" id="rdCountry" data-icon="globe" title="Country" data-i18n-title="tip_country"><b data-i18n="all_countries">ALL COUNTRIES</b></button>
+        </div></div>
+        <div class="tgroup"><div class="tface">
+          <button class="cap rdpick" id="rdState" data-icon="pin" title="State / city" data-i18n-title="tip_state_city"><b data-i18n="all_regions">ALL REGIONS</b></button>
+        </div></div>
+        <div class="tgroup"><div class="tface">
+          <button class="cap rdpick" id="rdTag" data-icon="tag" title="Genre" data-i18n-title="tip_genre"><b data-i18n="all_genres">ALL GENRES</b></button>
+        </div></div>
+        <span class="rdinfo" id="rdInfo"></span>
+      </div>
+      <div class="plist" id="rdlist"></div>
+      <div class="plempty" id="rdEmpty">No stations — pick a country or type a name</div>
+    </div>
+
+    <div class="footmark">
+      <a class="fmname" id="fmUrl" href="https://www.sheolware.com" target="_blank" rel="noopener"
+         title="www.sheolware.com">SHEOLWARE</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="miniplayer" id="miniPlayer" data-drag>
+  <div class="miniface" data-drag>
+    <div class="miniart" id="miniArt" data-drag><div class="artlogo" aria-hidden="true"><b>KENNEDY</b><i></i><span>HX-900</span></div></div>
+    <div class="minibody" data-drag>
+      <div class="minitop" data-drag>
+      <div class="minirow1" data-drag>
+        <span class="miniartist" id="miniArtist" data-drag>—</span>
+        <span class="minititle" id="miniTitle" data-drag>—</span>
+      </div>
+      <div class="minirow2" data-drag>
+        <div class="minibar" id="miniBar">
+          <div class="minifill" id="miniFill"></div>
+          <div class="minihead" id="miniHead"></div>
+        </div>
+        <span class="minitime" id="miniTime" data-drag>00:00</span>
+      </div>
+      </div>
+      <div class="minirow" data-drag>
+        <div class="minikeys" data-drag>
+          <div class="tgroup"><div class="tface">
+            <button class="cap minikey" id="miniPlay" data-icon="play" title="Play / pause" data-i18n-title="tip_play_pause"></button>
+          </div></div>
+          <div class="tgroup"><div class="tface">
+            <button class="cap minikey back" id="miniBack" title="Back to full view" data-i18n-title="tip_back_to_full_view">BACK</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="minbar" id="minbar">
+  <span class="mbrand">KENNEDY</span>
+  <span class="mtitle" id="mbT">—</span>
+  <button class="mbtn" id="mbRestore" data-icon="maximize-2">RESTORE</button>
+</div>
+
+<div class="offscreen" id="offscreen">
+  <div class="osm" data-i18n="system_powered_down">SYSTEM POWERED DOWN</div>
+  <button class="osb" id="reboot">POWER ON</button>
+</div>
+
+  <input type="file" id="coverInput" accept="image/*" hidden>
+
+  <div class="cfgpop" id="cfgPop">
+    <div class="cfgface">
+      <div class="cfghead" data-i18n="accent_color">ACCENT COLOR</div>
+      <div class="cfgrow" id="cfgRow"></div>
+      <div class="cfghead" data-i18n="crossfade">CROSSFADE</div>
+      <div class="cfgseg" id="cfgBlend">
+        <button data-v="off">OFF</button><button data-v="gapless">GAPLESS</button><button data-v="3">3 S</button><button data-v="6">6 S</button><button data-v="10">10 S</button>
+      </div>
+      <div class="cfghead" data-i18n="volume_leveling">VOLUME LEVELING</div>
+      <div class="cfgseg" id="cfgLevel">
+        <button data-v="off">OFF</button><button data-v="on">ON</button>
+      </div>
+      <div class="cfghead" data-i18n="sleep_timer">SLEEP TIMER</div>
+      <div class="cfgseg" id="cfgSleep">
+        <button data-v="0">OFF</button><button data-v="15">15</button><button data-v="30">30</button><button data-v="45">45</button><button data-v="60">60</button><button data-v="90">90</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick" id="pick">
+    <div class="pickface">
+      <input class="search" id="pickSearch" placeholder="FILTER…" spellcheck="false">
+      <div class="picklist" id="pickList"></div>
+    </div>
+  </div>
+
+  <div class="tip" id="tip"></div>
+
+  <div class="ctx" id="ctx">
+    <div class="ctxface">
+      <div class="ctxhead" id="ctxHead"></div>
+      <button data-a="play"  data-need-row><span class="k" data-icon="play"></span>Play</button>
+      <button data-a="fav"   data-need-row><span class="k" data-icon="heart"></span>Toggle favourite</button>
+      <hr>
+      <button data-a="tag"   data-need-row><span class="k" data-icon="pencil"></span>Edit track info…</button>
+      <button data-a="cover" data-need-row><span class="k" data-icon="image"></span>Change album art…</button>
+      <button data-a="uncover" data-need-row><span class="k" data-icon="image-off"></span>Remove album art</button>
+      <hr>
+      <button data-a="del" class="warn" data-need-row><span class="k" data-icon="x"></span>Remove from playlist</button>
+      <button data-a="delfolder" class="warn" data-need-row><span class="k" data-icon="folder-x"></span>Remove folder</button>
+      <button data-a="clear" class="warn"><span class="k" data-icon="trash-2"></span>Clear playlist</button>
+    </div>
+  </div>
+
+  <div class="ctx" id="ctxCh">
+    <div class="ctxface">
+      <div class="ctxhead" id="ctxChHead"></div>
+      <button data-a="chplay" data-need-row><span class="k" data-icon="play"></span>Play</button>
+      <button data-a="chfav"  data-need-row><span class="k" data-icon="heart"></span>Toggle favourite</button>
+      <hr>
+      <button data-a="chdel" class="warn" data-need-row><span class="k" data-icon="x"></span>Remove channel</button>
+      <button data-a="chdelsrc" class="warn" data-need-row><span class="k" data-icon="list-x"></span>Remove this M3U list</button>
+      <button data-a="chclear"  class="warn"><span class="k" data-icon="trash-2"></span>Clear all channels</button>
+    </div>
+  </div>
+
+  <div class="mask" id="dlgTag">
+    <div class="dlg"><div class="dlgface">
+      <h3>Track info</h3>
+      <label><span data-i18n="title">Title</span><input id="tagTitle" type="text" spellcheck="false"></label>
+      <label><span data-i18n="artist">Artist</span><input id="tagArtist" type="text" spellcheck="false"></label>
+      <label><span data-i18n="album">Album</span><input id="tagAlbum" type="text" spellcheck="false"></label>
+      <div class="dlgbtns">
+        <button data-close>Cancel</button>
+        <button class="pri" id="tagSave">Save</button>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="mask" id="dlgCh">
+    <div class="dlg"><div class="dlgface">
+      <h3>Add channel</h3>
+      <label><span data-i18n="name">Name</span><input id="chName" type="text" spellcheck="false"></label>
+      <label><span data-i18n="stream_url">Stream URL</span><input id="chUrl" type="text" spellcheck="false"></label>
+      <label><span data-i18n="group">Group</span><input id="chGroup" type="text" spellcheck="false"></label>
+      <div class="dlgbtns">
+        <button data-close>Cancel</button>
+        <button class="pri" id="chSave">Add</button>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="mask" id="dlgAsk">
+    <div class="dlg"><div class="dlgface">
+      <h3>Confirm</h3>
+      <p class="msg" id="askMsg"></p>
+      <div class="dlgbtns">
+        <button data-close>Cancel</button>
+        <button class="danger" id="askYes">Remove</button>
+      </div>
+    </div></div>
+  </div>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="vendor/video.min.js"></script>
+
+<script src="vendor/mpegts.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
