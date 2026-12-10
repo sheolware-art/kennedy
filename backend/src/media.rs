@@ -49,7 +49,7 @@ fn unique_files(files: &mut Vec<PathBuf>) {
             None => {
                 chosen.insert(real, i);
             }
-            Some(j) if *p == real => {
+            Some(j) if !is_link(p) && is_link(&files[j]) => {
                 keep[j] = false;
                 chosen.insert(real, i);
             }
@@ -61,6 +61,10 @@ fn unique_files(files: &mut Vec<PathBuf>) {
         i += 1;
         keep[i - 1]
     });
+}
+
+fn is_link(path: &Path) -> bool {
+    path.symlink_metadata().is_ok_and(|m| m.file_type().is_symlink())
 }
 
 fn resource_fork(path: &Path) -> bool {
