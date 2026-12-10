@@ -111,10 +111,10 @@
     },
     "electronDist": "node_modules/electron/dist",
     "deb": {
-      "artifactName": "kennedy-hx900_${version}_${arch}.${ext}"
+      "artifactName": "Kennedy-linux-${arch}.${ext}"
     },
     "rpm": {
-      "artifactName": "kennedy-hx900-${version}.${arch}.${ext}"
+      "artifactName": "Kennedy-linux-${arch}.${ext}"
     },
     "dmg": {
       "artifactName": "Kennedy-mac-${arch}.${ext}"
