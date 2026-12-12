@@ -161,6 +161,10 @@ icon are not covered by the code license. Modified versions must use a different
 and must not look so close to the official app that users could mistake one for the other. See
 [TRADEMARKS.md](TRADEMARKS.md).
 
+Linux distributions and app stores such as Flathub, Debian, Fedora, Arch, Homebrew and winget
+are welcome to package Kennedy under its own name and icon; see
+[TRADEMARKS.md](TRADEMARKS.md#packages-from-distributions-and-app-stores).
+
 ### Third-party components
 
 | Component | License |

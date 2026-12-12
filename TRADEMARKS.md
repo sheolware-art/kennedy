@@ -18,10 +18,43 @@ The license covers the code. It does **not** grant rights to the following, whic
   distribution repository, as long as it is not presented as endorsed by Sheolware.
 - Referring to the project by name, for example "based on Kennedy" or "a fork of Kennedy".
 
+## Packages from distributions and app stores
+
+Linux distributions, app stores and package managers that people trust are welcome to package
+Kennedy **under its own name, with the Kennedy logo and icon**. This covers, among others:
+
+- Flathub and other Flatpak repositories, and the Snap Store
+- Debian, Ubuntu, Fedora, openSUSE, Arch Linux and the AUR, NixOS, Gentoo, Alpine, Void, Solus,
+  and the distributions built on them
+- Homebrew, MacPorts, winget, Scoop, Chocolatey
+- FreeBSD ports and other BSD package collections
+
+You may build Kennedy from the source yourself, and you may make the changes a package needs:
+
+- build fixes and changes to install paths
+- using the system's copies of libraries instead of the bundled ones
+- turning off the app's own updater, if it has one, so updates come from your package manager
+- security fixes and fixes backported from newer versions
+- the packaging files themselves (manifests, spec files, desktop files, metainfo, sandbox
+  permissions)
+
+In return, please:
+
+1. Keep the features, the name, the icon and the look as they are. A package that adds, removes
+   or changes features is a fork, and needs its own name.
+2. Make it clear where the package comes from, for example "packaged by the Debian team", so
+   people know it is not an official Sheolware build. Send bug reports that are about your
+   packaging to your own tracker.
+3. Keep the license file and the copyright notices.
+
+You do not need to ask first. We are glad to hear about your package, though: open an issue in
+this repository and we will list it and help where we can.
+
 ## Not allowed without written permission
 
 - Publishing a modified version under the name "Kennedy" or "Kennedy HX-900", or with the Kennedy
-  logo or icon.
+  logo or icon. (Packages from distributions and app stores, as described
+  above, are welcome.)
 - Using the names or logos in a way that suggests Sheolware made, endorses or supports a product
   or service it does not.
 - Publishing a modified version whose overall appearance (name, icon, colors, layout and theme
