@@ -10,9 +10,24 @@ no account.
 Kennedy is free and open source software, developed by **Sheolware** and released under the
 [GNU General Public License v3.0 or later](LICENSE).
 
-- Website: https://www.sheolware.com
+- Website: https://www.sheolware.com/kennedy/
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Security reports: [SECURITY.md](SECURITY.md)
+
+<p align="center">
+  <img src="docs/screenshots/kn-ana.webp" width="560" alt="Kennedy playing music, with the spectrum, waveform and playlist">
+</p>
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Internet radio](docs/screenshots/kn-radyo.webp) | ![TV](docs/screenshots/kn-tv.webp) |
+| Internet radio, filtered by country, region and genre | TV channels |
+| ![Equalizer](docs/screenshots/kn-ekolayzer.webp) | ![Video](docs/screenshots/kn-video.webp) |
+| 10-band equalizer and loudness meter | Local video files |
+| ![Settings](docs/screenshots/kn-ayarlar.webp) | ![Mini window](docs/screenshots/kn-mini.webp) |
+| Accent colors, crossfade, volume leveling and sleep timer | The mini window |
 
 ---
 
