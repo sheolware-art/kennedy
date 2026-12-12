@@ -1,6 +1,6 @@
 # Kennedy
 
-A music player, internet radio and TV player in one window, styled after a classic hi-fi
+A music player, video player, internet radio and TV player in one window, styled after a classic hi-fi
 system: the **Kennedy HX-900**.
 
 Built with Electron and a Rust backend. The backend reads, decodes and analyses your files
